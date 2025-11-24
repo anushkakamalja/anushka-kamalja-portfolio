@@ -37,23 +37,26 @@ const Publications = () => {
   ];
 
   return (
-    <section id="publications" className="py-20 bg-white">
+    <section id="publications" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-slate-50">
       <div className="container">
-        <h2 className="section-title">Research Publications</h2>
-        <p className="mb-12 text-gray-700">
-          My contributions to academic research and scientific literature.
-        </p>
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="section-title bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl">Research Publications</h2>
+          <p className="mt-4 text-gray-600 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            My contributions to academic research and scientific literature.
+          </p>
+        </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {publications.map((pub, index) => (
-            <a 
+            <a
               key={index}
               href={pub.url}
               target="_blank"
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="bg-white p-6 border border-gray-200 rounded-lg transition-all hover:border-gray-300 hover:shadow-md">
+              <div className="bg-white p-6 border border-slate-200 rounded-2xl transition-all duration-500 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100/50 transform hover:-translate-y-1 animate-fade-in-up"
+                   style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className="flex items-start gap-4">
                   <div className="hidden sm:block flex-shrink-0">
                     <div className="w-16 h-16 flex items-center justify-center">
@@ -72,13 +75,13 @@ const Publications = () => {
                     
                     <div className="flex flex-wrap gap-2 mb-4">
                       {pub.keywords.map((keyword, idx) => (
-                        <span key={idx} className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                        <span key={idx} className="text-xs px-3 py-1 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 rounded-full border border-blue-200">
                           {keyword}
                         </span>
                       ))}
                     </div>
                     
-                    <div className="flex items-center text-black hover:text-gray-600">
+                    <div className="flex items-center text-blue-600 hover:text-blue-700 font-medium">
                       <span className="mr-2">Read publication</span>
                       <ExternalLink size={16} />
                     </div>

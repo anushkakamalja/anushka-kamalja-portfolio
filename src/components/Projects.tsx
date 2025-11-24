@@ -140,6 +140,34 @@ const Projects = () => {
         "<strong>Service quality evaluation</strong> – Assesses ratings for food, seating, and cleanliness.",
         "<strong>Impact of delays on satisfaction</strong> – Examines correlations between flight delays and customer dissatisfaction."
       ]
+    },
+    {
+      id: 10,
+      title: "Retail Data Analysis & Insights",
+      description: "Comprehensive retail data analysis project focusing on sales trends, customer behavior patterns, inventory optimization, and revenue forecasting to drive business decisions.",
+      category: "dataviz",
+      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      tags: ["Data Analysis", "Retail Analytics", "SQL", "Tableau", "Business Intelligence"],
+      url: "https://www.linkedin.com/posts/anushka-kamalja_retail-data-analysis-activity-7198806764694241280-SRo2",
+      features: [
+        "<strong>Sales trend analysis</strong> – Identified patterns in customer purchasing behavior.",
+        "<strong>Inventory optimization</strong> – Developed strategies to reduce stockouts and overstock situations.",
+        "<strong>Revenue forecasting</strong> – Created predictive models for future sales projections."
+      ]
+    },
+    {
+      id: 11,
+      title: "Hotel Management System",
+      description: "Full-stack hotel management system with room booking, reservation management, guest services, and administrative dashboard for efficient hotel operations.",
+      category: "webdev",
+      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      tags: ["MERN Stack", "MongoDB", "Express.js", "React", "Node.js", "Hotel Management"],
+      url: "https://www.linkedin.com/posts/anushka-kamalja_hotel-management-system-activity-7198485502679793664-yCw_",
+      features: [
+        "<strong>Room booking system</strong> – Complete reservation management with real-time availability.",
+        "<strong>Guest services portal</strong> – Integrated services for enhanced guest experience.",
+        "<strong>Administrative dashboard</strong> – Comprehensive management tools for hotel operations."
+      ]
     }
   ];
 
@@ -162,30 +190,37 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-20 bg-gray-50">
+    <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-slate-50">
       <div className="container">
-        <h2 className="section-title">My Projects</h2>
-        <p className="mb-10 text-gray-700">
-          A showcase of my recent design work, personal projects, and experiments.
-        </p>
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="section-title bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl">My Projects</h2>
+          <p className="mt-4 text-gray-600 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            A showcase of my recent design work, personal projects, and experiments.
+          </p>
+        </div>
         
-        <div className="mb-10 flex flex-wrap justify-center gap-2">
+        <div className="mb-8 sm:mb-12 flex flex-wrap justify-center gap-2 sm:gap-4">
           {categories.map(category => (
-            <button 
-              key={category.id} 
-              onClick={() => setFilter(category.id)} 
-              className={`px-4 py-2 rounded-full transition-colors ${filter === category.id ? 'bg-black text-white' : 'bg-white text-gray-700 hover:bg-gray-100'}`}
+            <button
+              key={category.id}
+              onClick={() => setFilter(category.id)}
+              className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full transition-all duration-300 font-medium text-sm sm:text-base transform hover:scale-105 ${
+                filter === category.id
+                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                  : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 hover:border-blue-300'
+              }`}
             >
               {category.name}
             </button>
           ))}
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map(project => (
-            <div 
-              key={project.id} 
-              className="rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 cursor-pointer" 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          {filteredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              className="rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500 border border-slate-200 hover:border-blue-300 cursor-pointer transform hover:-translate-y-1 animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.05}s` }}
               onClick={() => openProjectModal(project)}
             >
               <div className="h-48 overflow-hidden flex items-center justify-center">
@@ -200,14 +235,14 @@ const Projects = () => {
                 <h3 className="text-xl font-semibold mb-3">{project.title}</h3>
                 <p className="text-gray-600 mb-4 text-sm line-clamp-3">{project.description}</p>
                 
-                <div className="flex flex-wrap gap-1 mb-4">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.slice(0, 3).map((tag, index) => (
-                    <span key={index} className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                    <span key={index} className="text-xs px-3 py-1 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 rounded-full border border-blue-200 hover:shadow-sm transition-shadow">
                       {tag}
                     </span>
                   ))}
                   {project.tags.length > 3 && (
-                    <span className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                    <span className="text-xs px-3 py-1 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700 rounded-full border border-slate-200">
                       +{project.tags.length - 3}
                     </span>
                   )}

@@ -1,8 +1,27 @@
 
-import { Calendar, MapPin } from 'lucide-react';
+import { Calendar, MapPin, Briefcase } from 'lucide-react';
 
 const Experience = () => {
   const experiences = [
+    {
+      title: "Software Development Engineer",
+      company: "Verveware",
+      logo: "/lovable-uploads/verveware.jpeg",
+      logoSize: "w-24 h-12", // Adjusted for wide logo
+      period: "July 2025 – Present",
+      url: "https://verveware.co/",
+      location: "Chicago, Illinois, USA",
+      description: [
+        "Designed & maintained ELT pipelines replacing legacy manual workflows, enabling bulk ingestion and automated daily processing of millions of schedule records.",
+        "Built monitoring & validation rules to detect drift & upstream failures, increasing pipeline reliability & reducing exceptions by 25%.",
+        "Developed reconciliation logic to standardize, dedupe, and group schedules by client/location, improving billing accuracy by 30%.",
+        "Automated downstream processes such as invoice generation, digital signatures, & client delivery, reducing turnaround time by 80%.",
+        "Troubleshooted & resolved data quality issues across staging & production layers, building backfill & correction scripts to maintain accuracy.",
+        "Used Git + AWS CodeCommit for version control, PR reviews, and basic CI/CD, improving deployment stability.",
+        "Leveraged AI-assisted development (Cursor + Vibe Coding) to accelerate coding tasks by 85–90%.",
+        "Partnered with product and operations to define business rules, lineage, and pipeline logic for client-facing workflows."
+      ]
+    },
     {
       title: "Applied Data Scientist (Capstone Project)",
       company: "Trimlite LLC",
@@ -15,11 +34,11 @@ const Experience = () => {
         "Led demand forecasting project using ARIMA, Prophet, and LSTM on 100k+ row supply chain dataset.",
         "Built Python pipeline for data cleaning, transformation, and feature engineering to support model development.",
         "Integrated Azure ML for scalable AI model experimentation and future deployment.",
-        "Developed interactive dashboards using Power BI to visualize model performance and business impact.",  
+        "Developed interactive dashboards using Power BI to visualize model performance and business impact.",
         "Conducted weekly meetings with stakeholders to align progress and adapt models to business needs.",]
     },
     {
-      title: "Business Analyst Intern",
+      title: "Business Analyst",
       company: "University of Washington - Environmental Health & Safety (EH&S)",
       logo: "/lovable-uploads/6ccbf3c8-dc00-454f-82ad-b6cec948db15.png",
       logoSize: "w-16 h-16", // Customizable logo size
@@ -36,7 +55,7 @@ const Experience = () => {
       ]
     },
     {
-      title: "Data Analyst Intern",
+      title: "Data Analyst",
       company: "UW Foster School of Business",
       logo: "/lovable-uploads/3b5f9302-ec08-4785-a37c-84182babde4a.png",
       logoSize: "w-16 h-16", // Customizable logo size
@@ -100,73 +119,111 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-20 bg-gray-50">
+    <section id="experience" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-slate-50">
       <div className="container">
-        <h2 className="section-title">My Experience</h2>
-        <p className="mb-12 text-gray-700">
-          My professional journey and work experience.
-        </p>
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="section-title bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl">My Experience</h2>
+          <p className="mt-4 text-gray-600 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            My professional journey and work experience.
+          </p>
+        </div>
         
         <div className="relative">
-          {/* Timeline center line */}
-          <div className="absolute left-16 md:left-32 h-full w-1 bg-[#fff192]"></div>
-          
-          <div className="space-y-12">
+          {/* Timeline center line with enhanced styling */}
+          <div className="absolute left-16 md:left-32 h-full w-2 bg-gradient-to-b from-blue-500 via-purple-500 to-cyan-500 rounded-full shadow-lg"></div>
+          <div className="absolute left-16 md:left-32 h-full w-1 bg-gradient-to-b from-blue-400/50 to-purple-400/50 rounded-full animate-pulse"></div>
+
+          <div className="space-y-16">
             {experiences.map((exp, index) => (
-              <a
+              <div
                 key={index}
-                href={exp.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="block"
               >
                 <div className="relative flex flex-row">
-                  {/* Timeline bullet point */}
-                  <div className="absolute left-16 md:left-32 top-8 transform -translate-x-1/2 w-4 h-4 rounded-full bg-black z-10"></div>
-                  
+                  {/* Timeline bullet point with enhanced design */}
+                  <div className="absolute left-16 md:left-32 top-8 transform -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 z-10 shadow-xl border-4 border-white group-hover:scale-110 transition-all duration-300">
+                    <div className="absolute inset-1 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 animate-pulse"></div>
+                  </div>
+
                   {/* Content */}
                   <div className="ml-24 md:ml-48 w-full pr-4">
-                    <div className="bg-white p-6 rounded-lg border border-gray-200 transition-all hover:border-gray-300 hover:shadow-md h-full">
-                      <div className="flex flex-col md:flex-row gap-4">
+                    <div className="bg-white p-8 rounded-3xl border border-slate-200 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-100/60 transition-all duration-700 h-full transform hover:-translate-y-2 hover:rotate-1 animate-fade-in-up relative overflow-hidden group" style={{ animationDelay: `${index * 0.15}s` }}>
+                      {/* Subtle background pattern */}
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-50/30 to-purple-50/30 rounded-full -translate-y-16 translate-x-16"></div>
+                      <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-cyan-50/20 to-blue-50/20 rounded-full translate-y-12 -translate-x-12"></div>
+                      <div className="flex flex-col md:flex-row gap-6 relative z-10">
                         <div className="flex-1">
-                          <h3 className="text-xl font-bold mb-1">{exp.title}</h3>
-                          <p className="text-gray-800 font-medium mb-3 hover:text-gray-600">
-                            {exp.company}
-                          </p>
-                          
-                          <div className="flex items-center text-gray-600 text-sm mb-2">
-                            <Calendar size={16} className="mr-2" />
-                            <span>{exp.period}</span>
+                          <div className="flex items-start gap-3 mb-4">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center flex-shrink-0">
+                              <Briefcase size={20} className="text-blue-600" />
+                            </div>
+                            <div>
+                              <h3 className="text-xl md:text-2xl font-bold mb-1 text-slate-800 group-hover:text-blue-700 transition-colors duration-300">{exp.title}</h3>
+                              <a
+                                href={exp.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-slate-600 font-semibold text-lg hover:text-blue-600 hover:underline inline-block transition-all duration-300"
+                              >
+                                {exp.company}
+                              </a>
+                            </div>
                           </div>
-                          
-                          <div className="flex items-center text-gray-600 text-sm mb-4">
-                            <MapPin size={16} className="mr-2" />
-                            <span>{exp.location}</span>
+
+                          <div className="flex flex-wrap gap-4 mb-6">
+                            <div className="flex items-center text-slate-500 text-sm bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
+                              <Calendar size={14} className="mr-2 text-blue-500" />
+                              <span className="font-medium">{exp.period}</span>
+                            </div>
+
+                            <div className="flex items-center text-slate-500 text-sm bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
+                              <MapPin size={14} className="mr-2 text-green-500" />
+                              <span className="font-medium">{exp.location}</span>
+                            </div>
                           </div>
-                          
+
                           <ul className="space-y-2">
                             {exp.description.map((item, i) => (
-                              <li key={i} className={i === 0 ? "italic list-none" : "list-disc ml-5"}>
-                                {item}
+                              <li key={i} className="flex items-start gap-3">
+                                {i === 0 ? (
+                                  <>
+                                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0 bg-blue-500"></div>
+                                    <span className="text-slate-700 leading-relaxed italic font-medium">{item}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0 bg-slate-400"></div>
+                                    <span className="text-slate-700 leading-relaxed">{item}</span>
+                                  </>
+                                )}
                               </li>
                             ))}
                           </ul>
                         </div>
-                        
-                        <div className="flex-shrink-0 flex items-center justify-center md:ml-4">
-                          <div className={`p-4 bg-white rounded-lg border border-gray-200 flex items-center justify-center ${exp.logoPadding || ""}`}>
-                            <img
-                              src={exp.logo}
-                              alt={exp.company}
-                              className={`object-contain ${exp.logoSize || "w-full h-full"}`}
-                            />
+
+                        <div className="flex-shrink-0 flex items-center justify-center md:ml-6">
+                          <div className="relative group">
+                            <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl blur-xl opacity-0 group-hover:opacity-20 transition-all duration-500"></div>
+                            <a
+                              href={exp.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative w-20 h-20 bg-white rounded-2xl border-2 border-slate-200 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-200/50 transition-all duration-500 cursor-pointer transform hover:scale-105 flex items-center justify-center overflow-hidden"
+                            >
+                              <img
+                                src={exp.logo}
+                                alt={exp.company}
+                                className={`object-contain transition-all duration-300 group-hover:brightness-110 max-w-16 max-h-16 ${exp.logoSize ? exp.logoSize.replace('w-', 'max-w-').replace('h-', 'max-h-') : ""}`}
+                              />
+                              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-50/0 to-purple-50/0 group-hover:from-blue-50/20 group-hover:to-purple-50/20 transition-all duration-300"></div>
+                            </a>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>

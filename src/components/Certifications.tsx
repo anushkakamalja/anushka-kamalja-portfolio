@@ -50,43 +50,46 @@ const Certifications = () => {
   };
   
   return (
-    <section id="certifications" className="py-20 bg-white">
+    <section id="certifications" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-slate-50">
       <div className="container">
-        <h2 className="section-title">Certifications</h2>
-        <p className="mb-12 text-gray-700">
-          Professional certifications that validate my expertise and skills.
-        </p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="section-title bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl">Certifications</h2>
+          <p className="mt-4 text-gray-600 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            Professional certifications that validate my expertise and skills.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {certifications.map((cert, index) => (
-            <div 
-              key={index} 
-              className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-md transition-all cursor-pointer"
+            <div
+              key={index}
+              className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:shadow-blue-100/50 hover:border-blue-300 transition-all duration-500 cursor-pointer transform hover:-translate-y-1 animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
               onClick={() => openCertificationModal(cert)}
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-full p-2 flex items-center justify-center">
-                    <img 
-                      src={cert.logo} 
-                      alt={cert.organization} 
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-2 flex items-center justify-center border border-blue-200">
+                    <img
+                      src={cert.logo}
+                      alt={cert.organization}
                       className="w-8 h-8 object-contain"
                     />
                   </div>
                 </div>
-                
-                <h3 className="text-lg font-semibold mb-1">{cert.title}</h3>
-                <p className="text-gray-700 text-sm mb-2">{cert.organization}</p>
-                {cert.date && <p className="text-gray-500 text-sm mb-4">{cert.date}</p>}
-                
-                <div className="flex flex-wrap gap-1 mt-3">
+
+                <h3 className="text-lg font-semibold mb-1 text-slate-800">{cert.title}</h3>
+                <p className="text-slate-600 text-sm mb-2">{cert.organization}</p>
+                {cert.date && <p className="text-slate-500 text-sm mb-4">{cert.date}</p>}
+
+                <div className="flex flex-wrap gap-2 mt-3">
                   {cert.skills.slice(0, 2).map((skill, i) => (
-                    <span key={i} className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                    <span key={i} className="text-xs px-3 py-1 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 rounded-full border border-blue-200">
                       {skill}
                     </span>
                   ))}
                   {cert.skills.length > 2 && (
-                    <span className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                    <span className="text-xs px-3 py-1 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700 rounded-full border border-slate-200">
                       +{cert.skills.length - 2}
                     </span>
                   )}

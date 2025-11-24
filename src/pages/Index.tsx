@@ -7,6 +7,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
+import Blog from "../components/Blog";
 import Publications from "../components/Publications";
 import Certifications from "../components/Certifications";
 import Contact from "../components/Contact";
@@ -23,6 +24,7 @@ const Index = () => {
         <Skills />
         <Experience />
         <Projects />
+        <Blog />
         <Publications />
         <Certifications />
         <Contact />
