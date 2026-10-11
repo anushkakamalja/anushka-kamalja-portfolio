@@ -1,52 +1,49 @@
-
-import { Award, BookOpen, Briefcase } from 'lucide-react';
+import AmbientShapes from './AmbientShapes';
 
 const About = () => {
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-slate-50">
-      <div className="container">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="section-title bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl">About Me</h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mt-10">
-          <div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-6 text-slate-800">
-            Data Scientist & AI Engineer | MSIM Graduate from University of Washington
-            </h3>
-            <p className="text-slate-600 mb-6 leading-relaxed">
-            I specialize in transforming complex data into actionable business insights through advanced analytics, machine learning, and predictive modeling. My expertise spans the full data science lifecycle from data engineering to model deployment and business intelligence.</p>
-            <p className="text-slate-600 mb-6 leading-relaxed">
-            My technical foundation includes Python, SQL, cloud platforms (AWS, Azure), and BI tools (Tableau, Power BI). I've led impactful projects including AI-driven supply chain forecasting, NLP-powered chatbots, and comprehensive data visualization dashboards that improved operational efficiency by 25-40%.</p>
-            <p className="text-slate-600 leading-relaxed">
-            Passionate about ethical AI development and responsible data practices, I bridge the gap between technical implementation and business strategy, delivering solutions that drive measurable results and fuel innovation.
-</p>
+    <section id="about" className="section-pad relative overflow-hidden">
+      <AmbientShapes variant="section" />
+      <div className="container relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4">
+            <p className="section-label mb-3">About</p>
+            <h2 className="section-title">Full-stack in production. Data &amp; AI in focus.</h2>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up flex flex-col items-center text-center" style={{ animationDelay: '0.1s' }}>
-              <div className="w-14 h-14 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl flex items-center justify-center mb-4 border border-blue-200">
-                <Briefcase size={32} className="text-blue-700" />
-              </div>
-              <h4 className="text-3xl sm:text-4xl font-bold mb-2 text-slate-800">2+</h4>
-              <p className="text-slate-600 font-medium">Years Experience</p>
-            </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up flex flex-col items-center text-center" style={{ animationDelay: '0.2s' }}>
-              <div className="w-14 h-14 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl flex items-center justify-center mb-4 border border-blue-200">
-                <Award size={32} className="text-blue-700" />
-              </div>
-              <h4 className="text-3xl sm:text-4xl font-bold mb-2 text-slate-800">10+</h4>
-              <p className="text-slate-600 font-medium">Projects</p>
-            </div>
+          <div className="lg:col-span-8 space-y-6">
+            <p className="text-[#4a5560] leading-relaxed text-lg max-w-[42rem]">
+              I&apos;m a Software Development Engineer at Verveware, building and operating full-stack systems for a 1.5M+ user
+              homecare and EVV SaaS platform. Day to day that means backend architecture, MongoDB optimization, React apps,
+              observability, testing, and production incident response across scheduling, billing, and compliance.
+            </p>
+            <p className="text-[#4a5560] leading-relaxed text-lg max-w-[42rem]">
+              Before that I improved supply-chain demand forecasting by 70% at Trimlite with Python pipelines and Azure ML,
+              and I hold an MS in Information Management from the University of Washington. I&apos;m targeting data analytics
+              and data science roles where I can pair production engineering habits with modeling, analysis, and insight.
+            </p>
+            <p className="text-[#4a5560] leading-relaxed text-lg max-w-[42rem]">
+              Stack I use most: Python, TypeScript/JavaScript, SQL, Node.js, React, MongoDB, AWS, and AI-assisted workflows
+              (Cursor, LangGraph, Vertex AI) when they speed up real delivery.
+            </p>
 
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up flex flex-col items-center text-center" style={{ animationDelay: '0.3s' }}>
-              <div className="w-14 h-14 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl flex items-center justify-center mb-4 border border-blue-200">
-                <BookOpen size={32} className="text-blue-700" />
+            <dl className="grid grid-cols-3 gap-6 pt-6 border-t border-mist max-w-xl">
+              <div>
+                <dt className="section-label mb-1">Experience</dt>
+                <dd className="font-display text-3xl font-semibold text-ink tabular-nums">2.5</dd>
+                <dd className="text-sm text-muted-foreground mt-1">years</dd>
               </div>
-              <h4 className="text-3xl sm:text-4xl font-bold mb-2 text-slate-800">MSIM</h4>
-              <p className="text-slate-600 font-medium">UW Seattle</p>
-            </div>
+              <div>
+                <dt className="section-label mb-1">Focus</dt>
+                <dd className="font-display text-xl sm:text-2xl font-semibold text-ink leading-snug">Data, AI</dd>
+                <dd className="text-sm text-muted-foreground mt-1">&amp; software</dd>
+              </div>
+              <div>
+                <dt className="section-label mb-1">Education</dt>
+                <dd className="font-display text-xl sm:text-2xl font-semibold text-ink leading-snug">MS</dd>
+                <dd className="text-sm text-muted-foreground mt-1">Information Management</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

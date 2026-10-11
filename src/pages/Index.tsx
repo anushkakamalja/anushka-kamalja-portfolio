@@ -1,6 +1,3 @@
-
-import { useState } from 'react';
-import { FileText } from 'lucide-react';
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -15,10 +12,10 @@ import Footer from "../components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-[100dvh]">
       <Navbar />
       
-      <main className="pt-16">
+      <main className="pt-14">
         <Hero />
         <About />
         <Skills />

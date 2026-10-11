@@ -1,39 +1,47 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 10%;
+    /* Soft ink + light purple (D + F, muted — not neon AI purple) */
+    --background: 250 30% 98%;
+    --foreground: 250 18% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 250 18% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 250 18% 12%;
 
-    --primary: 0 0% 90%;
-    --primary-foreground: 0 0% 10%;
+    --primary: 252 28% 52%;
+    --primary-foreground: 250 30% 98%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 250 20% 94%;
+    --secondary-foreground: 250 18% 12%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 250 16% 93%;
+    --muted-foreground: 250 10% 42%;
 
-    --accent: 0 0% 90%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 252 28% 52%;
+    --accent-foreground: 250 30% 98%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 90%;
+    --border: 250 16% 88%;
+    --input: 250 16% 88%;
+    --ring: 252 28% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    --ink: #1a1824;
+    --paper: #f7f6fa;
+    --mist: #ebe8f2;
+    --teal: #7b6faf;
+    --teal-soft: #ece9f6;
+    --teal-dark: #655a96;
+    --shadow-tint: 252 20% 30%;
   }
 }
 
@@ -42,54 +50,140 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans;
+  html {
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
-  }
-  
-  h1 {
-    @apply text-4xl sm:text-5xl md:text-6xl;
-  }
-  
-  h2 {
-    @apply text-3xl sm:text-4xl md:text-5xl;
-  }
-  
-  h3 {
-    @apply text-2xl sm:text-3xl;
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-color: #f5f3fa;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 0% 0%, rgba(123, 111, 175, 0.18), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 100% 0%, rgba(175, 165, 210, 0.2), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(123, 111, 175, 0.1), transparent 55%);
+    background-attachment: fixed;
   }
 
-  section {
-    @apply py-16 md:py-24;
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgba(123, 111, 175, 0.22);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-paper;
   }
 }
 
 @layer utilities {
   .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
+    animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
 
   .animate-fade-in-scale {
-    animation: fadeInScale 0.5s ease-out forwards;
+    animation: fadeInScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.97);
   }
 
   .animate-fade-in {
-    animation: fadeIn 0.3s ease-out forwards;
+    animation: fadeIn 0.35s ease-out forwards;
     opacity: 0;
   }
 
   .animate-scale-in {
-    animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.96);
+  }
+
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 9s ease-in-out infinite;
+    animation-delay: -2.5s;
+  }
+
+  .animate-float-slow {
+    animation: float 11s ease-in-out infinite;
+    animation-delay: -5s;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 28s linear infinite;
+  }
+
+  .bg-paper {
+    background-color: var(--paper);
+  }
+
+  .text-ink {
+    color: var(--ink);
+  }
+
+  .text-teal {
+    color: var(--teal);
+  }
+
+  .bg-teal {
+    background-color: var(--teal);
+  }
+
+  .bg-mist {
+    background-color: var(--mist);
+  }
+
+  .bg-teal-soft {
+    background-color: var(--teal-soft);
+  }
+
+  .border-mist {
+    border-color: var(--mist);
+  }
+
+  .shadow-tint {
+    box-shadow: 0 18px 40px -18px hsl(var(--shadow-tint) / 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in-scale,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-float-slow,
+  .animate-spin-slow {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
 
@@ -120,63 +214,58 @@
   }
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-14px) translateX(6px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @layer components {
   .container {
-    @apply max-w-[1400px] mx-auto px-4 md:px-6;
-  }
-  
-  .btn {
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
-  }
-  
-  .btn-primary {
-    @apply bg-black text-white hover:bg-opacity-90;
-  }
-  
-  .btn-outline {
-    @apply border border-black text-black hover:bg-black hover:text-white;
-  }
-  
-  .section-title {
-    @apply text-3xl font-bold mb-8 relative inline-block;
-    &::after {
-      content: '';
-      @apply absolute bottom-0 left-0 w-1/3 h-1 bg-[#fff192];
-    }
-  }
-  
-  .skill-card {
-    @apply p-4 border border-gray-200 rounded-md transition-all duration-300 hover:border-gray-300 hover:shadow-md;
+    @apply max-w-[1180px] mx-auto px-5 md:px-8;
   }
 
-  .timeline-dot {
-    @apply absolute left-0 w-4 h-4 rounded-full bg-[#fff192];
-    margin-top: 8px;
-    margin-left: -8px;
+  .section-pad {
+    @apply py-20 md:py-28;
   }
-  
-  .timeline-line {
-    @apply absolute left-0 w-0.5 h-full bg-gray-200;
-    margin-left: -1px;
+
+  .section-label {
+    @apply font-sans text-xs font-semibold uppercase tracking-[0.18em] text-teal;
   }
-  
-  .project-card {
-    @apply border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg;
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl md:text-[2.75rem] font-semibold tracking-tight text-ink mb-0;
   }
-  
-  .project-card-image {
-    @apply h-48 w-full object-cover;
+
+  .section-lede {
+    @apply mt-4 max-w-[42rem] text-base sm:text-lg text-muted-foreground leading-relaxed;
   }
-  
-  .tech-tag {
-    @apply text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700 mr-2 mb-2 inline-block;
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--teal-dark)] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_12px_28px_-10px_rgba(123,111,175,0.55)];
   }
-  
-  .form-input {
-    @apply w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#fff192];
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#d5d0e3] bg-white/85 backdrop-blur-sm px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-teal hover:text-teal hover:-translate-y-0.5 active:scale-[0.98];
   }
-  
-  .form-label {
-    @apply block text-sm font-medium text-gray-700 mb-1;
+
+  .tag {
+    @apply inline-flex items-center rounded-lg bg-teal-soft px-2.5 py-1 text-xs font-medium text-teal;
+  }
+
+  .surface {
+    @apply bg-white/85 border border-[#e4e0ee] rounded-2xl;
   }
 }

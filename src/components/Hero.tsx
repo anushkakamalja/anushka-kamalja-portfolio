@@ -1,14 +1,44 @@
-
 import { Github, Linkedin, Mail, FileText, Calendar } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import AmbientShapes from './AmbientShapes';
+
+const photoChips = [
+  "Production pipelines",
+  "Data systems",
+  "AI workflows",
+  "Full-stack SaaS",
+  "Observability",
+];
+
+const chipPositions = [
+  "absolute -left-6 top-6 sm:-left-8 sm:top-8",
+  "absolute -right-4 top-10 sm:-right-6 sm:top-12",
+  "absolute -left-8 top-1/2 -translate-y-1/2 sm:-left-12",
+  "absolute -right-6 top-1/2 -translate-y-1/2 sm:-right-10",
+  "absolute -left-4 bottom-14 sm:-left-6 sm:bottom-16",
+  "absolute -right-2 bottom-8 sm:-right-4 sm:bottom-10",
+  "absolute left-1/2 -translate-x-1/2 -top-3 sm:-top-4",
+  "absolute left-1/2 -translate-x-1/2 -bottom-3 sm:-bottom-4",
+];
+
+type ActiveChip = {
+  id: number;
+  label: string;
+  position: number;
+  visible: boolean;
+};
 
 const Hero = () => {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
+  const [activeChips, setActiveChips] = useState<ActiveChip[]>([
+    { id: 0, label: photoChips[0], position: 0, visible: true },
+    { id: 1, label: photoChips[2], position: 5, visible: true },
+  ]);
 
-  const roles = ["Data Scientist", "AI Engineer", "Software Engineer", "Business Analyst"];
+  const roles = ["Data Analyst", "Data Scientist", "Software Engineer"];
 
   useEffect(() => {
     const handleTyping = () => {
@@ -32,116 +62,161 @@ const Hero = () => {
 
     const timer = setTimeout(handleTyping, typingSpeed);
     return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, roles]);
+  }, [text, isDeleting, loopNum, typingSpeed]);
+
+  useEffect(() => {
+    let labelCursor = 1;
+    const swapTimers: ReturnType<typeof setTimeout>[] = [];
+
+    const pickPosition = (used: number[]) => {
+      const available = chipPositions
+        .map((_, i) => i)
+        .filter((i) => !used.includes(i));
+      const pool = available.length ? available : chipPositions.map((_, i) => i);
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+
+    const cycleChip = (slot: number) => {
+      setActiveChips((prev) =>
+        prev.map((chip) => (chip.id === slot ? { ...chip, visible: false } : chip))
+      );
+
+      const t = setTimeout(() => {
+        setActiveChips((prev) => {
+          const otherPositions = prev
+            .filter((c) => c.id !== slot)
+            .map((c) => c.position);
+          labelCursor = (labelCursor + 1) % photoChips.length;
+          return prev.map((chip) =>
+            chip.id === slot
+              ? {
+                  ...chip,
+                  label: photoChips[labelCursor],
+                  position: pickPosition(otherPositions),
+                  visible: true,
+                }
+              : chip
+          );
+        });
+      }, 320);
+      swapTimers.push(t);
+    };
+
+    const intervalA = setInterval(() => cycleChip(0), 2600);
+    let intervalB: ReturnType<typeof setInterval>;
+    const armB = setTimeout(() => {
+      intervalB = setInterval(() => cycleChip(1), 2900);
+    }, 1300);
+
+    return () => {
+      clearInterval(intervalA);
+      clearInterval(intervalB);
+      clearTimeout(armB);
+      swapTimers.forEach(clearTimeout);
+    };
+  }, []);
+
+  const article = text && /^[aeiou]/i.test(text) ? 'an' : 'a';
 
   return (
-    <section id="home" className="min-h-screen flex items-center bg-gradient-to-br from-slate-50 via-white to-slate-50 py-20 relative overflow-hidden">
+    <section id="home" className="min-h-[100dvh] flex items-center section-pad relative overflow-hidden">
+      <AmbientShapes variant="hero" />
 
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h3 className="text-gray-600 mb-2 text-xl">Hello, I'm</h3>
-            <h1 className="text-5xl md:text-6xl font-bold mb-4">
-              Anushka Kamalja
+      <div className="container mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="lg:col-span-7 animate-fade-in-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#ddd6ec] bg-white/70 backdrop-blur-sm px-3.5 py-1.5 mb-6 shadow-[0_4px_20px_rgba(123,111,175,0.08)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
+              <span className="text-xs font-medium text-[#5a5568] tracking-wide">
+                Chicago, IL · looking to relocate to Seattle, WA
+              </span>
+            </div>
+
+            <h1 className="font-display text-5xl sm:text-6xl md:text-[4.5rem] font-semibold tracking-[-0.04em] mb-5 text-ink leading-[1.05]">
+              Anushka
+              <br className="hidden sm:block" />
+              <span className="text-teal"> Kamalja</span>
             </h1>
-            <h2 className="text-2xl md:text-3xl text-slate-600 mb-8 h-10">
-              I am {text && (text.charAt(0).toLowerCase() === 'a' || text.charAt(0).toLowerCase() === 'e' || text.charAt(0).toLowerCase() === 'i' || text.charAt(0).toLowerCase() === 'o' || text.charAt(0).toLowerCase() === 'u') ? 'an' : 'a'} <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent border-r-2 border-blue-500 pr-1 animate-pulse">{text}</span>
+
+            <h2 className="font-display text-xl sm:text-2xl md:text-[1.75rem] text-[#5a5568] mb-6 min-h-[2.5rem] font-medium tracking-tight">
+              I am {article}{' '}
+              <span className="text-teal border-r-2 border-teal/70 pr-1">
+                {text}
+              </span>
             </h2>
             
-            <p className="text-lg md:text-xl mb-8 text-gray-700 leading-relaxed">
-              A data professional and AI enthusiast, MSIM grad student at the University of Washington, specializing in Data Science, Business Intelligence, and AI solutions.
+            <p className="text-base md:text-lg mb-9 text-[#5a5568] leading-relaxed max-w-[36rem]">
+              I build full-stack production systems for a 1.5M+ user SaaS platform — and I&apos;m focused on data analytics and data science roles.
             </p>
             
-            <div className="flex flex-wrap gap-4 mb-8">
-              <a
-                href="#projects"
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:shadow-lg hover:shadow-blue-100/50 transform hover:-translate-y-1 transition-all duration-300 font-medium"
-              >
-                View My Work
+            <div className="flex flex-wrap gap-3 mb-10">
+              <a href="#projects" className="btn-primary">
+                View my work
+              </a>
+              <a href="#contact" className="btn-secondary">
+                Contact
               </a>
               <a
-                href="#contact"
-                className="px-6 py-3 border-2 border-slate-300 rounded-xl hover:border-blue-400 hover:bg-blue-50 transition-all duration-300 font-medium text-slate-700 hover:text-blue-700"
-              >
-                Contact Info
-              </a>
-              <a
-                href="https://docs.google.com/document/d/1HAjQIXugtEdcR0hw9XrVcXMPMdEUrPAlemFBw7uKpv4/edit?usp=sharing"
+                href="https://docs.google.com/document/d/12Ppr4Iyz8lv6sU1SLtFKgibnxDfpPej-gtVUwpLhMdA/edit?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 border-2 border-slate-300 rounded-xl hover:border-blue-400 hover:bg-slate-50 transition-all duration-300 flex items-center gap-2 font-medium text-slate-700 hover:text-blue-700"
+                className="btn-secondary"
               >
-                <FileText size={20} />
+                <FileText size={18} />
                 Resume
               </a>
             </div>
 
-            <div className="flex space-x-4">
-              <a
-                href="https://www.linkedin.com/in/anushka-kamalja/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-white/5 hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-1 transition-all duration-300 group"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} className="text-blue-400 group-hover:text-white transition-colors duration-300" />
-              </a>
-              <a
-                href="https://github.com/anushkakamalja"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-white/5 hover:bg-slate-800 hover:shadow-lg hover:shadow-slate-500/25 transform hover:-translate-y-1 transition-all duration-300 group"
-                aria-label="GitHub"
-              >
-                <Github size={20} className="text-slate-400 group-hover:text-white transition-colors duration-300" />
-              </a>
-              <a
-                href="mailto:anushkak@uw.edu"
-                className="p-3 rounded-xl bg-white/5 hover:bg-red-500 hover:shadow-lg hover:shadow-red-500/25 transform hover:-translate-y-1 transition-all duration-300 group"
-                aria-label="Email"
-              >
-                <Mail size={20} className="text-red-400 group-hover:text-white transition-colors duration-300" />
-              </a>
-              <a
-                href="https://public.tableau.com/app/profile/anushka.ramesh.kamalja/vizzes"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-white/5 hover:bg-cyan-400 hover:shadow-lg hover:shadow-cyan-400/25 transform hover:-translate-y-1 transition-all duration-300 group"
-                aria-label="Tableau Public"
-              >
-                <svg viewBox="0 -2.5 256 256" width="20" height="20" fill="currentColor" className="text-cyan-500 group-hover:text-white transition-colors duration-300">
-                  <g>
-                    <polygon fill="#7099A6" points="123.929417 11.5932444 123.929417 23.2338083 103.108897 23.2338083 103.108897 30.8049067 123.929417 30.8049067 123.929417 53.9913956 132.068348 53.9913956 132.068348 30.8049067 153.409382 30.8049067 153.409382 23.2338083 132.068348 23.2338083 132.068348 0 123.929417 0"></polygon>
-                    <polygon fill="#EB912C" points="55.8841702 41.1205283 55.8841702 58.0135416 24.369473 58.0135416 24.369473 68.6130794 55.8841702 68.6130794 55.8841702 102.919619 67.5720533 102.919619 67.5720533 68.6130794 99.5599441 68.6130794 99.5599441 58.0135416 67.5720533 58.0135416 67.5720533 24.2275149 55.8841702 24.2275149"></polygon>
-                    <polygon fill="#59879B" points="187.952518 41.1205283 187.952518 58.0135416 156.437821 58.0135416 156.437821 69.1335924 187.952518 69.1335924 187.952518 102.919619 200.113595 102.919619 200.113595 69.1335924 231.628292 69.1335924 231.628292 58.0135416 200.113595 58.0135416 200.113595 24.2275149 187.952518 24.2275149"></polygon>
-                    <polygon fill="#E8762C" points="120.900978 98.6608762 120.900978 117.588622 85.8373283 117.588622 85.8373283 131.689793 120.900978 131.689793 120.900978 169.545285 135.096787 169.545285 135.096787 131.689793 170.160437 131.689793 170.160437 117.588622 135.096787 117.588622 135.096787 79.7331302 120.900978 79.7331302"></polygon>
-                    <polygon fill="#5B6591" points="224.009874 108.219388 224.009874 120.096549 202.668841 120.096549 202.668841 129.70238 224.009874 129.70238 224.009874 153.409382 234.656731 153.409382 234.656731 129.70238 255.997765 129.70238 255.997765 120.096549 234.656731 120.096549 234.656731 96.3895467 224.009874 96.3895467"></polygon>
-                    <polygon fill="#7099A6" points="20.8205206 109.260414 20.8205206 120.617062 0 120.617062 0 128.661354 20.8205206 128.661354 20.8205206 151.374649 28.9594514 151.374649 28.9594514 128.661354 50.3004851 127.904244 50.3004851 120.617062 28.9594514 120.617062 28.9594514 97.9037663 20.8205206 97.9037663"></polygon>
-                    <polygon fill="#C72035" points="55.8841702 162.731297 55.8841702 179.62431 24.369473 179.62431 24.369473 190.744361 55.8841702 190.744361 55.8841702 224.530387 68.045247 224.530387 68.045247 190.744361 99.5599441 190.744361 99.5599441 179.62431 68.045247 179.62431 68.045247 145.838283 55.8841702 145.838283"></polygon>
-                    <polygon fill="#1F447E" points="187.952518 162.731297 187.952518 179.62431 156.437821 179.62431 156.437821 190.223848 187.952518 190.223848 187.952518 224.530387 200.113595 224.530387 200.113595 190.223848 231.628292 190.223848 231.628292 179.62431 200.113595 179.62431 200.113595 145.838283 187.952518 145.838283"></polygon>
-                    <polygon fill="#5B6591" points="122.93571 205.649961 122.93571 217.479802 101.594677 217.479802 101.594677 227.085633 122.93571 227.085633 122.93571 250.792635 133.582568 250.792635 133.582568 227.085633 154.923601 227.085633 154.923601 217.479802 133.582568 217.479802 133.582568 193.7728 122.93571 193.7728"></polygon>
-                  </g>
-                </svg>
-              </a>
-              <a
-                href="https://calendar.app.google/Q2WXWZDkzcHmQaPB6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-white/5 hover:bg-green-500 hover:shadow-lg hover:shadow-green-500/25 transform hover:-translate-y-1 transition-all duration-300 group"
-                aria-label="Schedule Meeting"
-              >
-                <Calendar size={20} className="text-green-400 group-hover:text-white transition-colors duration-300" />
-              </a>
+            <div className="flex items-center gap-2">
+              {[
+                { href: "https://www.linkedin.com/in/anushka-kamalja/", label: "LinkedIn", icon: <Linkedin size={18} /> },
+                { href: "https://github.com/anushkakamalja", label: "GitHub", icon: <Github size={18} /> },
+                { href: "mailto:anushkakamalj08@gmail.com", label: "Email", icon: <Mail size={18} /> },
+                { href: "https://public.tableau.com/app/profile/anushka.ramesh.kamalja/vizzes", label: "Tableau Public", icon: (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
+                    <path d="M10.5 2h3v3h-3V2zm0 5h3v3h-3V7zm0 5h3v3h-3v-3zm0 5h3v3h-3v-3zM5 7h3v3H5V7zm0 5h3v3H5v-3zm11-5h3v3h-3V7zm0 5h3v3h-3v-3zM2.5 12h2v2h-2v-2zm17 0h2v2h-2v-2z" />
+                  </svg>
+                )},
+                { href: "https://calendar.app.google/Q2WXWZDkzcHmQaPB6", label: "Schedule Meeting", icon: <Calendar size={18} /> },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={item.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                  className="p-2.5 rounded-xl text-[#6b6680] hover:text-teal hover:bg-white/80 border border-transparent hover:border-[#ddd6ec] transition-all duration-200 hover:-translate-y-0.5"
+                  aria-label={item.label}
+                >
+                  {item.icon}
+                </a>
+              ))}
             </div>
           </div>
           
-          <div className="flex justify-center items-center">
-            <div className="w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-8 border-blue-200 hover:border-blue-400 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/20">
-              <img
-                src="/lovable-uploads/52449439-80b8-4f87-80b7-cfb673526d3f.png"
-                alt="Anushka K"
-                className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-              />
+          <div className="lg:col-span-5 flex justify-center lg:justify-end animate-fade-in-up" style={{ animationDelay: '0.12s' }}>
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#c4bce0]/50 via-transparent to-[#9f93c9]/30 blur-xl" aria-hidden />
+              
+              {activeChips.map((chip) => (
+                <div
+                  key={chip.id}
+                  className={`${chipPositions[chip.position]} z-20 rounded-xl border border-[#ddd6ec] bg-white/95 backdrop-blur-sm px-3 py-2 shadow-tint text-xs font-semibold text-ink whitespace-nowrap transition-all duration-300 ${
+                    chip.visible
+                      ? 'opacity-100 scale-100'
+                      : 'opacity-0 scale-90'
+                  }`}
+                >
+                  {chip.label}
+                </div>
+              ))}
+
+              <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] overflow-hidden rounded-[1.75rem] border-[3px] border-white shadow-[0_20px_50px_-20px_rgba(123,111,175,0.45)] bg-mist">
+                <img
+                  src="/lovable-uploads/52449439-80b8-4f87-80b7-cfb673526d3f.png"
+                  alt="Anushka Kamalja"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

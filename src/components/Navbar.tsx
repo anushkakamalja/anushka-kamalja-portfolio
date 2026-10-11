@@ -1,17 +1,39 @@
-
 import { useState, useEffect } from 'react';
 import { Menu, X, FileText } from 'lucide-react';
+import Logo from './Logo';
+
+const menuItems = [
+  { title: 'Home', href: '#home' },
+  { title: 'About', href: '#about' },
+  { title: 'Skills', href: '#skills' },
+  { title: 'Experience', href: '#experience' },
+  { title: 'Projects', href: '#projects' },
+  { title: 'Writing', href: '#blog' },
+  { title: 'Publications', href: '#publications' },
+  { title: 'Certifications', href: '#certifications' },
+  { title: 'Contact', href: '#contact' },
+];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+
+      const sections = menuItems.map((item) => item.href.substring(1));
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && window.scrollY + 120 >= el.offsetTop) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -20,79 +42,79 @@ const Navbar = () => {
   const smoothScrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offsetTop = element.offsetTop - 80; // Account for fixed navbar height
+      const offsetTop = element.offsetTop - 80;
       window.scrollTo({
         top: offsetTop,
         behavior: 'smooth'
       });
     }
-    setIsMenuOpen(false); // Close mobile menu after navigation
+    setIsMenuOpen(false);
   };
-  
-  const menuItems = [
-    { title: 'Home', href: '#home' },
-    { title: 'About', href: '#about' },
-    { title: 'Skills', href: '#skills' },
-    { title: 'Experience', href: '#experience' },
-    { title: 'Projects', href: '#projects' },
-    { title: 'Blog', href: '#blog' },
-    { title: 'Publications', href: '#publications' },
-    { title: 'Certifications', href: '#certifications' },
-    { title: 'Contact', href: '#contact' },
-  ];
   
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-black/95 backdrop-blur-md shadow-lg py-2 border-b border-white/10' : 'bg-black/90 backdrop-blur-md py-4'
+      isScrolled
+        ? 'bg-paper/90 backdrop-blur-md border-b border-mist py-2.5 shadow-[0_8px_30px_-18px_rgba(20,24,32,0.25)]'
+        : 'bg-transparent py-4'
     }`}>
-    
       <nav className="container flex items-center justify-between">
-        <button onClick={() => smoothScrollToSection('home')} className="text-xl font-bold hover:scale-105 transition-transform duration-300 cursor-pointer">
-          <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">AK</span>
+        <button
+          onClick={() => smoothScrollToSection('home')}
+          className="rounded-xl transition-opacity hover:opacity-80"
+          aria-label="Home"
+        >
+          <Logo withWordmark />
         </button>
         
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-8">
-          <ul className="flex space-x-8">
-            {menuItems.map((item) => (
-              <li key={item.title}>
-                <button
-                  onClick={() => smoothScrollToSection(item.href.substring(1))}
-                  className="text-gray-200 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text hover:text-transparent px-3 py-2 rounded-lg transition-all duration-300 font-medium cursor-pointer"
-                >
-                  {item.title}
-                </button>
-              </li>
-            ))}
+        <div className="hidden lg:flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
+            {menuItems.map((item) => {
+              const id = item.href.substring(1);
+              const isActive = activeSection === id;
+              return (
+                <li key={item.title}>
+                  <button
+                    onClick={() => smoothScrollToSection(id)}
+                    className={`px-2.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
+                      isActive
+                        ? 'text-teal bg-teal-soft'
+                        : 'text-[#4a5560] hover:text-ink hover:bg-mist/60'
+                    }`}
+                  >
+                    {item.title}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           
-          <div className="flex items-center space-x-4 ml-6">
-            <a
-              href="https://docs.google.com/document/d/1HAjQIXugtEdcR0hw9XrVcXMPMdEUrPAlemFBw7uKpv4/edit?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-0.5 transition-all duration-300 font-medium"
-            >
-              <FileText size={18} />
-              <span>Resume</span>
-            </a>
-          </div>
+          <a
+            href="https://docs.google.com/document/d/12Ppr4Iyz8lv6sU1SLtFKgibnxDfpPej-gtVUwpLhMdA/edit?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-3 btn-primary py-2 px-4 text-sm"
+          >
+            <FileText size={16} />
+            Resume
+          </a>
         </div>
         
-        {/* Mobile Menu Button */}
-        <button className="md:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-all duration-300" onClick={toggleMenu} aria-label="Toggle menu">
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <button
+          className="lg:hidden p-2 text-ink hover:bg-mist rounded-lg transition-colors"
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
         
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md shadow-xl border-t border-white/10 md:hidden">
-            <ul className="flex flex-col py-4">
+          <div className="absolute top-full left-0 right-0 bg-paper/95 backdrop-blur-md border-b border-mist lg:hidden shadow-tint">
+            <ul className="flex flex-col py-3">
               {menuItems.map((item) => (
                 <li key={item.title}>
                   <button
                     onClick={() => smoothScrollToSection(item.href.substring(1))}
-                    className="block px-6 py-3 text-gray-200 hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text transition-all duration-300 text-left"
+                    className="block w-full text-left px-6 py-3 text-[#4a5560] hover:text-teal hover:bg-teal-soft/50 transition-colors"
                   >
                     {item.title}
                   </button>
@@ -100,14 +122,14 @@ const Navbar = () => {
               ))}
               <li className="px-6 py-3">
                 <a
-                  href="https://docs.google.com/document/d/1HAjQIXugtEdcR0hw9XrVcXMPMdEUrPAlemFBw7uKpv4/edit?usp=sharing"
+                  href="https://docs.google.com/document/d/12Ppr4Iyz8lv6sU1SLtFKgibnxDfpPej-gtVUwpLhMdA/edit?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-medium"
+                  className="btn-primary w-full"
                   onClick={toggleMenu}
                 >
-                  <FileText size={18} />
-                  <span>Resume</span>
+                  <FileText size={16} />
+                  Resume
                 </a>
               </li>
             </ul>

@@ -1,1 +1,25 @@
+# Dependencies
 node_modules
+
+# Build
+dist
+dist-ssr
+
+# Env / local
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs & cache
+logs
+*.log
+npm-debug.log*
+.DS_Store
+.vite
+.cache
+
+# Editor
+.idea
+.vscode/*
+!.vscode/extensions.json
